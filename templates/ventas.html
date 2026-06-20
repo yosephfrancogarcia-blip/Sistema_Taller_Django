@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Ventas</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <h1 class="text-center text-primary mb-4">
+        Ventas
+    </h1>
+
+    <div class="card shadow mb-4">
+
+        <div class="card-header">
+            Registrar Venta
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                {{ formulario.as_p }}
+
+                <button type="submit" class="btn btn-success">
+                    Guardar
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <div class="card shadow">
+
+        <div class="card-header">
+            Ventas Registradas
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered table-striped">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Cliente</th>
+                        <th>Producto</th>
+                        <th>Cantidad</th>
+                        <th>Fecha</th>
+                        <th>Acciones</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for venta in ventas %}
+
+                    <tr>
+
+                        <td>{{ venta.cliente }}</td>
+
+                        <td>{{ venta.producto }}</td>
+
+                        <td>{{ venta.cantidad }}</td>
+
+                        <td>{{ venta.fecha }}</td>
+
+                        <td>
+
+                            <a href="/ventas/editar/{{ venta.id }}/"
+                               class="btn btn-warning btn-sm">
+                                Editar
+                            </a>
+
+                            <a href="/ventas/eliminar/{{ venta.id }}/"
+                               class="btn btn-danger btn-sm">
+                                Eliminar
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="5">
+                            No hay ventas registradas
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            <nav>
+
+                <ul class="pagination">
+
+                    {% if ventas.has_previous %}
+
+                    <li class="page-item">
+
+                        <a class="page-link"
+                           href="?page={{ ventas.previous_page_number }}">
+                            Anterior
+                        </a>
+
+                    </li>
+
+                    {% endif %}
+
+                    <li class="page-item active">
+
+                        <a class="page-link">
+                            {{ ventas.number }}
+                        </a>
+
+                    </li>
+
+                    {% if ventas.has_next %}
+
+                    <li class="page-item">
+
+                        <a class="page-link"
+                           href="?page={{ ventas.next_page_number }}">
+                            Siguiente
+                        </a>
+
+                    </li>
+
+                    {% endif %}
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
